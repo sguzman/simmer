@@ -6,6 +6,7 @@ use tracing::{info, instrument};
 use tracing_subscriber::EnvFilter;
 
 fn main() {
+    force_wayland_backend();
     init_tracing();
 
     let render_plugin = RenderPlugin {
@@ -36,6 +37,13 @@ fn main() {
         .run();
 }
 
+fn force_wayland_backend() {
+    // Safety: setting a process env var before any windowing init is safe here.
+    unsafe {
+        std::env::set_var("WINIT_UNIX_BACKEND", "wayland");
+    }
+}
+
 fn init_tracing() {
     let filter = EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| EnvFilter::new("info,bevy_render=info,wgpu=info"));
@@ -43,6 +51,8 @@ fn init_tracing() {
         .with_env_filter(filter)
         .with_target(true)
         .init();
+
+    info!(backend = "wayland", "forcing winit unix backend");
 }
 
 #[instrument(skip_all)]
