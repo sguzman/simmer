@@ -1,4 +1,5 @@
 **Export & Media Pipeline**
+- [x] Add capture/encode settings stubs
 - [ ] Implement frame capture pipeline with deterministic frame numbering
 - [ ] Add audio render/mixdown to synchronized timeline
 - [ ] Integrate video encoding backend with configurable presets

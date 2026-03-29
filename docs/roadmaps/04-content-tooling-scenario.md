@@ -1,4 +1,5 @@
 **Content Tooling & Scenario Authoring**
+- [x] Add scenario schema and loader stubs
 - [ ] Define TOML schema with versioning and strict validation
 - [ ] Implement scenario loader with clear error reporting
 - [ ] Add scenario preset library and schema-driven defaults

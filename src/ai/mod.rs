@@ -1,5 +1,8 @@
 use bevy::prelude::*;
 
+pub mod agents;
+pub mod tournament;
+
 #[allow(dead_code)]
 pub struct AiPlugin;
 

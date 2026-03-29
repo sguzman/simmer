@@ -1,29 +1,44 @@
 use bevy::prelude::*;
-use bevy::window::{PrimaryWindow, WindowResolution};
+use bevy::window::PrimaryWindow;
 use tracing::info;
 
+use crate::app::settings::AppSettings;
 use crate::core::logging::init_tracing;
+pub mod settings;
+
 use crate::render;
+use crate::sim::SimPlugin;
+use crate::ui::UiPlugin;
+use crate::audio::AudioPlugin;
+use crate::export::ExportPlugin;
+use crate::scenario::ScenarioPlugin;
+use crate::ai::AiPlugin;
 
 pub fn build_app() -> App {
     configure_environment();
     init_tracing();
+    let settings = AppSettings::from_env();
 
     let mut app = App::new();
     app.insert_resource(ClearColor(Color::srgb(0.06, 0.07, 0.1)))
+        .insert_resource(settings.clone())
         .add_plugins(
             DefaultPlugins
                 .set(WindowPlugin {
-                    primary_window: Some(Window {
-                        title: "Simmer".to_string(),
-                        resolution: WindowResolution::new(1280, 720),
-                        ..Default::default()
-                    }),
+                    primary_window: Some(settings.to_window()),
                     ..Default::default()
                 })
-                .set(render::render_plugin())
+                .set(render::render_plugin(&settings))
                 .disable::<bevy::log::LogPlugin>(),
         )
+        .add_plugins((
+            SimPlugin,
+            UiPlugin,
+            AudioPlugin,
+            ExportPlugin,
+            ScenarioPlugin,
+            AiPlugin,
+        ))
         .add_systems(Startup, (render::setup_camera, log_startup));
 
     app

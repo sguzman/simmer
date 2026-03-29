@@ -1,5 +1,8 @@
 use bevy::prelude::*;
 
+pub mod capture;
+pub mod encode;
+
 #[allow(dead_code)]
 pub struct ExportPlugin;
 

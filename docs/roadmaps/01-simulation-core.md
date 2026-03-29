@@ -1,4 +1,8 @@
 **Simulation Core**
+- [x] Add core world state resource and placeholder tick
+- [x] Add event bus resource for sim events
+- [x] Add fixed timestep config resource
+- [x] Add deterministic seed placeholder test
 - [ ] Define core world state model (entities, components, resources, time, RNG state)
 - [ ] Implement deterministic tick loop with fixed delta and seedable RNG
 - [ ] Add event log stream with typed events and timestamps

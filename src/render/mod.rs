@@ -1,15 +1,14 @@
-use bevy::render::settings::{Backends, WgpuSettings};
 use bevy::render::RenderPlugin;
 
 pub mod camera;
+pub mod fx;
+pub mod theme;
 
-pub fn render_plugin() -> RenderPlugin {
+use crate::app::settings::AppSettings;
+
+pub fn render_plugin(settings: &AppSettings) -> RenderPlugin {
     RenderPlugin {
-        render_creation: WgpuSettings {
-            backends: Some(Backends::all()),
-            ..Default::default()
-        }
-        .into(),
+        render_creation: settings.to_wgpu_settings().into(),
         ..Default::default()
     }
 }

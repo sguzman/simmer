@@ -1,4 +1,5 @@
 **AI & Competitive Framework**
+- [x] Add AI agent and tournament stubs
 - [ ] Define AI agent interface and capability profile schema
 - [ ] Implement balanced and unbalanced matchup configuration
 - [ ] Add tournament runner with bracket, league, and round-robin modes

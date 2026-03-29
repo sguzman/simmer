@@ -1,5 +1,8 @@
 use bevy::prelude::*;
 
+pub mod director;
+pub mod hud;
+
 #[allow(dead_code)]
 pub struct UiPlugin;
 
