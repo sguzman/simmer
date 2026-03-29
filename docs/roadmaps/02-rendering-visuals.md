@@ -1,4 +1,5 @@
 **Rendering & Visuals**
+- [x] Set up Bevy render + wgpu + winit context with a primary window
 - [ ] Define render graph layers (world, FX, UI, overlays)
 - [ ] Implement 2D camera system with smooth pan/zoom and framing rules
 - [ ] Add theming system (palette, typography, materials, shader params)
